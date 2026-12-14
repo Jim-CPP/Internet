@@ -18,6 +18,8 @@ public:
 	HtmlFile();
 	~HtmlFile();
 
+	BOOL GetTagName( LPCTSTR lpszTag, LPTSTR lpszName );
+
 	int ProcessTags( BOOL( *lpTagFunction )( LPCTSTR lpszTag ) );
 
 protected:

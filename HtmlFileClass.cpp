@@ -13,6 +13,35 @@ HtmlFile::~HtmlFile()
 {
 } // End of function HtmlFile::~HtmlFile
 
+BOOL HtmlFile::GetTagName( LPCTSTR lpszTag, LPTSTR lpszName )
+{
+	BOOL bResult = FALSE;
+
+	LPTSTR lpszEndOfName;
+
+	// Copy end of tag (after start of tac character) into name
+	lstrcpy( lpszName, ( lpszTag + sizeof( HTML_FILE_CLASS_START_OF_TAG_CHARACTER ) ) );
+
+	// Find end of name
+	lpszEndOfName = strpbrk( lpszName, " >" );
+
+	// Ensure that end of name was found
+	if( lpszEndOfName )
+	{
+		// Successfully found end of name
+
+		// Terminate name
+		lpszEndOfName[ 0 ] = ( char )NULL;
+
+		// Update return value
+		bResult = TRUE;
+
+	} // End of successfully found end of name
+
+	return bResult;
+
+} // End of function HtmlFile::GetTagName
+
 int HtmlFile::ProcessTags( BOOL( *lpTagFunction )( LPCTSTR lpszTag ) )
 {
 	int nResult = 0;

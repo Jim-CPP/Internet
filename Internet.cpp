@@ -13,9 +13,23 @@ BOOL TagFunction( LPCTSTR lpszTag )
 	if( ListBoxWindowAddText( lpszTag ) >= 0 )
 	{
 		// Successfully added tag to list box window
+		HtmlFile htmlFile;
 
-		// Update return value
-		bResult = TRUE;
+		// Allocate string memory
+		LPTSTR lpszTagName = new char[ STRING_LENGTH + sizeof( char ) ];
+
+		// Get tag name
+		if( htmlFile.GetTagName( lpszTag, lpszTagName ) )
+		{
+			// Successfully got tag name
+
+			// Add tag name to list box window
+			ListBoxWindowAddText( lpszTagName );
+
+			// Update return value
+			bResult = TRUE;
+
+		} // End of successfully got tag name
 
 	} // End of successfully added tag to list box window
 
